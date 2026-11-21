@@ -17,11 +17,7 @@ const Nav = ({ lang }: Props) => {
 			<ul className='flex flex-row gap-1 overflow-x-auto p-2 md:flex-col md:overflow-visible'>
 				{sections.map(({ type, list }) => (
 					<li key={type} className='min-w-[180px] flex-1 md:min-w-0'>
-						<Details
-							summary={type}
-							path={`/${lang}/${type}/`}
-							list={list}
-						/>
+						<Details summary={type} path={`/${lang}/${type}/`} list={list} />
 					</li>
 				))}
 			</ul>

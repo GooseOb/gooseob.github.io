@@ -18,7 +18,7 @@ const Details = ({ summary, path, list }: Props) => {
 		<details
 			open={open}
 			onToggle={(e) => setOpen(e.currentTarget.open)}
-			className='group rounded-xl border border-transparent open:border-slate-200 open:bg-white/60 md:open:border-transparent md:open:bg-transparent dark:open:border-zinc-800 dark:md:open:border-transparent dark:md:open:bg-transparent'
+			className='group rounded-xl border border-transparent open:border-slate-200 open:bg-white/60 md:open:border-transparent md:open:bg-transparent dark:open:border-zinc-700 dark:open:bg-zinc-800/60 dark:md:open:border-transparent dark:md:open:bg-transparent'
 		>
 			<summary className='flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 text-xs font-semibold uppercase tracking-widest text-slate-500 transition-colors select-none hover:bg-hoversecondary-light hover:text-slate-800 [&::-webkit-details-marker]:hidden dark:text-zinc-400 dark:hover:bg-hoversecondary-dark dark:hover:text-zinc-100'>
 				<span className='capitalize'>{summary}</span>

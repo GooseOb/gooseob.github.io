@@ -6,9 +6,7 @@ type Props = {
 const Content = ({ children, markdownStyleClassName = '' }: Props) => {
 	return (
 		<div
-			className={
-				'w-full content-from-markdown ' + markdownStyleClassName
-			}
+			className={'w-full content-from-markdown ' + markdownStyleClassName}
 			dangerouslySetInnerHTML={{ __html: children }}
 		/>
 	);

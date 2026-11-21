@@ -10,7 +10,7 @@ type Props = {
 	params: AppParams;
 };
 
-	const AppBody = ({ children, params: { lang } }: Props) => {
+const AppBody = ({ children, params: { lang } }: Props) => {
 	const homeHref: `/${Lang}/` = `/${lang}/`;
 
 	return (
