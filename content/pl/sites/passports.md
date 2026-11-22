@@ -1,6 +1,6 @@
 #### Wizualizacja systemu paszportowego krajów wirtualnych
 
-### Kontent
+## Co to robi
 
 Możemy przewracać strony paszportu, obracać go. Wprowadzać id paszportu do pola
 id i móc go przeglądać. Kolor tła się zmienia jeśli kraj do którego należy
@@ -12,7 +12,7 @@ kliknięcie stron i naciskanie przycisków strzałek na klawiaturze.
 \Jest kod qr, który można zeskanować, lub możemy po prostu kliknąć na niego, aby
 skopiować url.
 
-### Historia
+## Jak to się zaczęło
 
 Ten projekt jest moim pierwszym.
 

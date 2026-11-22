@@ -1,6 +1,7 @@
 {
 	"index": {
 		"name": "home",
+		"title": "Home",
 		"type": "pet",
 		"repo": "https://github.com/GooseOb/gooseob.github.io",
 		"url": "https://gooseob.github.io/",
@@ -9,6 +10,7 @@
 	"sites": {
 		"passports": {
 			"name": "passports",
+			"title": "Passport System",
 			"type": "pet",
 			"repo": "https://github.com/GooseOb/passports",
 			"badge": "html",
@@ -17,6 +19,7 @@
 		},
 		"shop-app": {
 			"name": "shop-app",
+			"title": "Shop App",
 			"type": "training",
 			"repo": "https://github.com/GooseOb/shop-app",
 			"badge": "typescript",
@@ -25,6 +28,7 @@
 		},
 		"taraskevizatar": {
 			"name": "taraskevizatar",
+			"title": "Taraskevizatar",
 			"type": "pet",
 			"repo": "https://github.com/GooseOb/taraskevizatar",
 			"badge": "svelte",
@@ -33,6 +37,7 @@
 		},
 		"php-spi": {
 			"name": "php-spi",
+			"title": "NASTUP Grant Database",
 			"type": "university",
 			"repo": "https://github.com/GooseOb/php-spi",
 			"badge": "php",
@@ -40,6 +45,7 @@
 		},
 		"seminar-app": {
 			"name": "seminar-app",
+			"title": "Seminar App",
 			"type": "university",
 			"repo": "https://github.com/GooseOb/seminar-app",
 			"badge": "svelte",
@@ -48,6 +54,7 @@
 		},
 		"web-arkanoid-3d": {
 			"name": "web-arkanoid-3d",
+			"title": "Web Arkanoid 3D",
 			"type": "university",
 			"repo": "https://github.com/GooseOb/web-arkanoid-3d",
 			"badge": "three.js",
@@ -58,6 +65,7 @@
 	"apps": {
 		"music_plr": {
 			"name": "music_plr",
+			"title": "Music Player",
 			"type": "pet",
 			"repo": "https://github.com/GooseOb/music_plr",
 			"badge": "rust",
@@ -69,6 +77,7 @@
 		},
 		"reverso-linux": {
 			"name": "reverso-linux",
+			"title": "Reverso Linux",
 			"type": "pet",
 			"repo": "https://github.com/GooseOb/reverso-linux",
 			"badge": "c",
@@ -79,6 +88,7 @@
 	"packages": {
 		"taraskevizer": {
 			"name": "taraskevizer",
+			"title": "Taraskevizer",
 			"type": "pet",
 			"repo": "https://github.com/GooseOb/taraskevizer",
 			"badge": "rust",
@@ -94,6 +104,7 @@
 	"userscripts": {
 		"svajksta-free": {
 			"name": "svajksta-free",
+			"title": "Svajksta Free",
 			"repo": "https://github.com/GooseOb/svajksta-free",
 			"badge": "javascript",
 			"url": "https://greasyfork.org/en/scripts/461064-svajksta-free",
@@ -101,13 +112,15 @@
 		},
 		"telegram-photo-protection-remover": {
 			"name": "telegram-photo-protection-remover",
+			"title": "Telegram Photo Protection Remover",
 			"repo": "https://github.com/GooseOb/telegram-photo-protection-remover",
 			"badge": "javascript",
 			"url": "https://greasyfork.org/en/scripts/443342-telegram-photo-protection-remover",
 			"stack": "JavaScript"
 		},
 		"yt-defaulter": {
-			"name": "YT-Defaulter",
+			"name": "yt-defaulter",
+			"title": "YouTube Defaulter",
 			"repo": "https://github.com/GooseOb/YT-Defaulter",
 			"badge": "typescript",
 			"url": "https://greasyfork.org/en/scripts/454696-youtube-defaulter",
@@ -115,6 +128,7 @@
 		},
 		"usos-dark": {
 			"name": "usos-dark",
+			"title": "USOS Dark Mode",
 			"repo": "https://github.com/GooseOb/usos-dark",
 			"badge": "typescript",
 			"url": "https://greasyfork.org/en/scripts/466537-usos-dark-mode",

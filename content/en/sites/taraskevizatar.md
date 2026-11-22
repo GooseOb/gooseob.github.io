@@ -1,6 +1,6 @@
 #### Converter of belarusian orthography. From the modern academic to the classic
 
-### Content
+## What it does
 
 There is the text box for a text to convert and initial content in it. We can
 use the special constructions to avoid processing the text we want to keep as it
@@ -29,7 +29,7 @@ At the settings we can:
 
 In the header we have two buttons for switching theme.
 
-### History
+## How it started
 
 I came across [the baltoslav taraškievizer](https://baltoslav.eu/tar/index.php)
 but realized it doesn't work well with many words. I decided to make my own
@@ -40,8 +40,8 @@ it became the base of my project dictionary.
 There were 3 files of JavaScript: dictionary, converting logic and UI logic.
 Later, I also added the service worker for caching files.
 
-The project was created in vanilla js with GULP because I couldn't cope with
-Webpack.
+The project was created in vanilla js with GULP because I couldn't properly
+configure Webpack at the moment.
 
 ![old UI - desktop](@/old-desktop.jpg) ![old UI - mobile](@/old-mobile.jpg)
 

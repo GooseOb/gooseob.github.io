@@ -1,6 +1,6 @@
 #### Moja praca domowa na zajęcia ze Środowiska pracy informatyka
 
-### Content
+## Co to robi
 
 Projekt ma wiele stron. Niestety, nie można tego zobaczyć samodzielnie ponieważ
 projekt ma backend i nie mogę zadeployić tego do github pages

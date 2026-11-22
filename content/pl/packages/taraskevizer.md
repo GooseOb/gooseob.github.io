@@ -1,6 +1,6 @@
 #### Pakiet NPM do konwersji ortografii białoruskiej. Silnik webowej aplikacji taraskevizatar
 
-### Content
+## Co to robi
 
 Pakiet konwertuje pisownię akademicką na klasyczną. Główną funkcją jest
 `tarask`, są też pipeliny `alphabetic` i eksperymentalny `phonetic`,
@@ -21,7 +21,7 @@ tarask < ./cyr-text.txt > ./lat-text.txt
 
 ![strona npm](@/npm.jpg)
 
-### History
+## Jak to się zaczęło
 
 Po jakimś czasie jeden człowiek poprosił mnie w issue na GitHubie o
 przeniesienie logiki konwersji do pakietu npm. I przeniosłem to, wraz z

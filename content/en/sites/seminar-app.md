@@ -1,6 +1,6 @@
 #### Seminar groups and thesis management system. My university diploma project
 
-### Content
+## What it does
 
 There are two roles: lecturer and student. Each group and project has its own
 room with a member list, real-time chat and file sharing with a dropzone.
@@ -15,7 +15,7 @@ At the settings we can switch the theme (light, dark, auto), change the language
 (English and Polish), and upload a profile photo. The layout is responsive, the
 sidebar collapses on mobile.
 
-### History
+## How it started
 
 I started the project in February 2025 with a basic layout and navigation. In
 March I added the chat, the member list and themes. In April I connected the

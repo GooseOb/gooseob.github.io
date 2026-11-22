@@ -1,6 +1,6 @@
 #### Reverso Context desktop client for Linux
 
-### Content
+## What it does
 
 We translate either by passing words as arguments or by piping selected text,
 for example `wl-paste -p | reverso-linux`. A floating GTK window opens with From
@@ -14,7 +14,7 @@ translation. Long text shows the top translations directly.
 I bind it to Win+R in Hyprland so any selection translates with one shortcut.
 Releases ship a tarball with the binary, and there is a PKGBUILD for the AUR.
 
-### History
+## How it started
 
 I find Reverso app very useful to get a quick tranlation with other examples of
 usage in context. But I moved from Windows to Linux, and the app does not work

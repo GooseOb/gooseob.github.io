@@ -1,6 +1,6 @@
 #### System zarządzania grupami seminaryjnymi i pracami dyplomowymi. Mój projekt dyplomowy
 
-### Content
+## Co to robi
 
 Są dwie role: wykładowca i student. Każda grupa i projekt ma swój pokój z listą
 członków, czatem na żywo i wymianą plików z dropzoną.
@@ -15,7 +15,7 @@ W ustawieniach przełączamy motyw (jasny, ciemny, auto), język (angielski i
 polski) i wgrywamy zdjęcie profilowe. Układ jest responsywny, sidebar zwija się
 na telefonie.
 
-### History
+## Jak to się zaczęło
 
 Zacząłem projekt w lutym 2025 roku od bazowego layoutu i nawigacji. W marcu
 dodałem czat, listę członków i motywy. W kwietniu podpiąłem bazę danych,

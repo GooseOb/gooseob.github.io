@@ -1,14 +1,7 @@
-@component @h-1 {
-#### $1@dict($0)
-@style(margin-top: 1em)
-}
-
 @component @h-2 {
-**@dict($0)**
-@style(margin-top: 1em)
+### @dict($0)
+@style(margin-top: 1.25em)
 }
-
-@h-1(technologies, 📚)
 
 @h-2(frontend)
 
@@ -61,10 +54,3 @@ Rust iced
 @h-2(otherTech)
 
 Python Kotlin Bash Markdown
-
-@h-1(stats, 📊)
-
-![overview](https://gooseob.github.io/GooseOb/overview.svg?v2#gh-dark-mode-only)
-@style(display:flex; flex-wrap:wrap)
-![github stats](https://github-readme-stats.vercel.app/api?username=GooseOb&show_icons=true&theme=ocean_dark)
-![languages](https://gooseob.github.io/GooseOb/languages.svg?v2#gh-dark-mode-only)

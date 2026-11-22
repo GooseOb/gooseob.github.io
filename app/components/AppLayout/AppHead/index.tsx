@@ -4,7 +4,7 @@ const Index = () => {
 	return (
 		<head>
 			<Favicons />
-			<title>GooseObʼs pages</title>
+			<title>GooseOb’s pages</title>
 			<meta name='color-scheme' content='light dark' />
 			<script
 				dangerouslySetInnerHTML={{

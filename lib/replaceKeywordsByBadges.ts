@@ -34,6 +34,8 @@ const toBadge = ($0: string) =>
 		badges[$0.toLowerCase() as BadgeKey]
 	}' alt='${$0}' class='tech-label'>`;
 
+const toChip = ($0: string) => `<span class='tech-chip'>${$0}</span>`;
+
 const codeSegmentRegex = /(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/g;
 
 // A backslash escapes a badge keyword: `\Jest` renders as plain `Jest`.
@@ -49,29 +51,35 @@ const unescapeRegex = new RegExp(
 	'gi'
 );
 
-const replaceOutsideCodeBlocks = (text: string) =>
+const replaceOutsideCodeBlocks = (
+	text: string,
+	toReplacement: (match: string) => string
+) =>
 	text
-		.replace(keywordsRegex, toBadge)
-		.replace(specialRegex, toBadge)
+		.replace(keywordsRegex, ($0) => toReplacement($0))
+		.replace(specialRegex, ($0) => toReplacement($0))
 		.replace(unescapeRegex, '$1');
 
-const groupBy: Replacer<[string]> = (text, separator) =>
-	`<div>${text.split(separator).join('</div><div>')}</div>`.replace(
-		/\\<\/div><div>/g,
-		separator
-	);
-
-const group: Replacer = (text) => groupBy(groupBy(text, ','), ';');
-
-export const replaceKeywordsByBadges: Replacer = (text) =>
+const replaceKeywords = (
+	text: string,
+	toReplacement: (match: string) => string
+) =>
 	text
 		.split(codeSegmentRegex)
 		.map((part) =>
 			part.startsWith('<pre') || part.startsWith('<code')
 				? part
-				: replaceOutsideCodeBlocks(part)
+				: replaceOutsideCodeBlocks(part, toReplacement)
 		)
 		.join('');
 
+export const replaceKeywordsByBadges: Replacer = (text) =>
+	replaceKeywords(text, toBadge);
+
+export const replaceKeywordsByChips: Replacer = (text) =>
+	replaceKeywords(text, toChip);
+
 export const replaceStackKeywordsByBadges: Replacer = (text) =>
-	replaceKeywordsByBadges(group(text));
+	replaceKeywordsByBadges(
+		text.replace(/[;,]/g, ' ').replace(/\s*->\s*/g, ' → ')
+	);

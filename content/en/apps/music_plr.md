@@ -1,6 +1,6 @@
 #### Desktop music player with streaming from YouTube, SoundCloud and Bandcamp
 
-### Content
+## What it does
 
 There is a search with provider pills: YouTube, SoundCloud, Bandcamp, Last.fm
 and MusicBrainz. We can drill into artists, albums and playlists, start song and
@@ -20,7 +20,7 @@ speaks 13 languages.
 To install on Linux or macOS we run the install script, on Windows we download
 the release archive. It can also be installed with cargo.
 
-### History
+## How it started
 
 I started at the end of July 2026 with a Slint prototype: backend and UI
 decomposition, drag and drop, caching, thumbnails and queue. But in the

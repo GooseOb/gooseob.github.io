@@ -1,6 +1,6 @@
 #### Arkanoid in 3D. My university computer graphics project
 
-### Content
+## What it does
 
 There is a playfield with rainbow rows of blocks, a paddle and a glowing ball.
 The camera follows the ball. The ball bounces off the paddle depending on which
@@ -15,7 +15,7 @@ We move the paddle with the mouse. The buttons and keys do the rest: pause
 score and the ball speed. Clearing all blocks wins the level with more rows,
 losing the ball ends the game.
 
-### History
+## How it started
 
 I made it in January 2025 in about 10 days. I started with the playfield, the
 paddle bounce and the Vite setup, then split the code into files. Then I added

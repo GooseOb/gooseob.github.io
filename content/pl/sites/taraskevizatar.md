@@ -1,6 +1,6 @@
 #### Konwerter ortografii białoruskiej. Ze współczesnej akademickiej do klasycznej
 
-### Content
+## Co to robi
 
 Mamy pole tekstowe na tekst do konwersji i początkową treść w nim. Możemy użyć
 specjalnych konstrukcji aby uniknąć przetwarzania tekstu, który chcemy zachować
@@ -29,7 +29,7 @@ W ustawieniach możemy:
 
 W nagłówku mamy dwa przyciski do przełączania motywu.
 
-### Historia
+## Jak to się zaczęło
 
 Natrafiłem na [baltoslav taraszkiewizator](https://baltoslav.eu/tar/index.php)
 ale zdałem sobie sprawę, że nie działa on dobrze z wieloma słowami. Postanowiłem

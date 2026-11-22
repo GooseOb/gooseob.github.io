@@ -1,9 +1,10 @@
 import { ProjectPage } from '@/lib/projectPage';
-import { useUserscript } from '@/lib/projects';
-import IconLink from '@/app/components/IconLink';
+import { ProjectType, useUserscript } from '@/lib/projects';
 import Content from '@/app/components/Content';
 import ProjectStack from '@/app/components/ProjectStack';
 import ProjectHero from '@/app/components/ProjectHero';
+import ProjectPager from '@/app/components/ProjectPager';
+import dict from '@/content/dict.json';
 export { generateStaticUserscriptParams as generateStaticParams } from '@/lib/projectPage';
 
 const UserscriptPage: ProjectPage = ({ params }) => {
@@ -11,20 +12,24 @@ const UserscriptPage: ProjectPage = ({ params }) => {
 	return (
 		<div>
 			<ProjectHero
-				name={meta.name}
+				title={meta.title ?? meta.name}
+				slug={meta.name}
+				section='userscripts'
 				repo={meta.repo}
-				actions={
-					meta.url && (
-						<IconLink
-							href={meta.url}
-							alt='go to greasyfork'
-							src='/assets/greasyfork.png'
-						/>
-					)
-				}
+				url={meta.url}
+				urlLabel='Greasy Fork'
 			/>
-			<Content>{content}</Content>
-			{meta.stack && <ProjectStack>{meta.stack}</ProjectStack>}
+			<Content lang={params.lang}>{content}</Content>
+			{meta.stack && (
+				<ProjectStack label={dict[params.lang].stack}>
+					{meta.stack}
+				</ProjectStack>
+			)}
+			<ProjectPager
+				lang={params.lang}
+				type={ProjectType.USERSCRIPT}
+				name={meta.name}
+			/>
 		</div>
 	);
 };

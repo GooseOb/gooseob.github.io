@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 import colors from 'tailwindcss/colors';
+import defaultTheme from 'tailwindcss/defaultTheme';
 
 module.exports = {
 	darkMode: 'class',
@@ -10,6 +11,13 @@ module.exports = {
 	],
 	theme: {
 		extend: {
+			fontFamily: {
+				sans: [
+					'var(--font-sans, ui-sans-serif)',
+					...defaultTheme.fontFamily.sans
+				],
+				serif: ['var(--font-serif, ui-serif)', ...defaultTheme.fontFamily.serif]
+			},
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
 				'gradient-conic':
@@ -33,11 +41,11 @@ module.exports = {
 					light: colors.slate['50']
 				},
 				link: {
-					dark: colors.purple['300'],
+					dark: colors.purple['400'],
 					light: colors.purple['700']
 				},
 				hoverlink: {
-					dark: colors.purple['200'],
+					dark: colors.purple['300'],
 					light: colors.purple['900']
 				}
 			}

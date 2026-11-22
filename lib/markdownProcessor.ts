@@ -13,7 +13,10 @@ import {
 	Replacer,
 	AsyncReplacer
 } from '@/lib/util';
-import { replaceKeywordsByBadges } from '@/lib/replaceKeywordsByBadges';
+import {
+	replaceKeywordsByBadges,
+	replaceKeywordsByChips
+} from '@/lib/replaceKeywordsByBadges';
 import { fixApostrophes } from '@/lib/fixApostrophes';
 import { Meta, ProjectMetaData, ProjectType } from '@/lib/projects';
 
@@ -90,16 +93,30 @@ const processExtendedSyntax: Replacer = (text) =>
 const makeImagesLazy: Replacer = (text) =>
 	text.replace(/<img/g, '<img loading="lazy" decoding="async"');
 
+const makeProjectLead: Replacer = (text) =>
+	text.replace(/^<h4>([\s\S]*?)<\/h4>/, '<p class="project-lead">$1</p>');
+
+type ProcessOptions = {
+	techStyle?: 'badge' | 'chip';
+	projectPage?: boolean;
+};
+
 const preprocess = composeReplacers([
 	resolveCustomComponents,
 	resolveCustomFunctions,
 	fixApostrophes
 ]);
-const postprocess = composeReplacers([
-	processExtendedSyntax,
-	replaceKeywordsByBadges,
-	makeImagesLazy
-]);
+
+const postprocessFor = ({
+	techStyle = 'badge',
+	projectPage = false
+}: ProcessOptions) =>
+	composeReplacers([
+		...(projectPage ? [makeProjectLead] : []),
+		processExtendedSyntax,
+		techStyle === 'chip' ? replaceKeywordsByChips : replaceKeywordsByBadges,
+		makeImagesLazy
+	]);
 
 export type ModifiedMetaDataOfType<T extends ProjectType> = Meta<T>;
 type ProcessReturnType<TType extends ProjectType> = DataFromMd<
@@ -121,15 +138,17 @@ const remarkProcessor = unified().use(remarkParse).use(
 );
 const readMdFile = (pathName: string) => readFile(pathName, 'utf-8');
 export const htmlFromMd = async <TType extends ProjectType>(
-	pathArr: ProjectFilePath<TType> | IndexFilePath
+	pathArr: ProjectFilePath<TType> | IndexFilePath,
+	options: ProcessOptions = {}
 ): Promise<ProcessReturnType<TType>> => {
 	const pathName = `content/${pathArr.join('/')}.md`;
+	const projectPage = options.projectPage ?? pathArr.length === 3;
 
 	const lang = pathArr.shift() as Lang;
 
 	const meta = pathArr.reduce(
 		// @ts-ignore
-		(acc, pathItem) => acc[pathItem as keyof typeof acc],
+		(acc, pathItem) => acc?.[pathItem as keyof typeof acc],
 		filesMeta
 	) as any as ModifiedMetaDataOfType<TType>;
 
@@ -145,7 +164,9 @@ export const htmlFromMd = async <TType extends ProjectType>(
 	);
 
 	return {
-		meta: Object.assign(meta, data),
-		content: postprocess(processedContent.toString())
+		meta: Object.assign(meta ?? {}, data),
+		content: postprocessFor({ ...options, projectPage })(
+			processedContent.toString()
+		)
 	};
 };

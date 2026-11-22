@@ -2,12 +2,12 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ProjectNavItem } from '@/lib/projectNames';
+import type { ProjectNavItem } from '@/lib/projectNames';
 
 type Props = { summary: string; path: string; list: ProjectNavItem[] };
 
 const baseItemClassName =
-	'block rounded-lg px-3 py-2 text-sm transition-colors hover:bg-hoversecondary-light hover:no-underline dark:hover:bg-hoversecondary-dark';
+	'group flex items-start gap-2 rounded-md px-3 py-2 text-sm no-underline transition-colors';
 
 const Details = ({ summary, path, list }: Props) => {
 	const pathname = usePathname();
@@ -18,10 +18,16 @@ const Details = ({ summary, path, list }: Props) => {
 		<details
 			open={open}
 			onToggle={(e) => setOpen(e.currentTarget.open)}
-			className='group rounded-xl border border-transparent open:border-slate-200 open:bg-white/60 md:open:border-transparent md:open:bg-transparent dark:open:border-zinc-700 dark:open:bg-zinc-800/60 dark:md:open:border-transparent dark:md:open:bg-transparent'
+			className='group'
 		>
-			<summary className='flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 text-xs font-semibold uppercase tracking-widest text-slate-500 transition-colors select-none hover:bg-hoversecondary-light hover:text-slate-800 [&::-webkit-details-marker]:hidden dark:text-zinc-400 dark:hover:bg-hoversecondary-dark dark:hover:text-zinc-100'>
-				<span className='capitalize'>{summary}</span>
+			<summary
+				className={`flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-2 text-xs font-semibold transition-colors select-none hover:bg-slate-100 hover:text-slate-900 [&::-webkit-details-marker]:hidden dark:hover:bg-zinc-800 dark:hover:text-white ${
+					isSectionActive
+						? 'text-slate-900 dark:text-zinc-100'
+						: 'text-slate-500 dark:text-zinc-400'
+				}`}
+			>
+				<span>{summary}</span>
 				<svg
 					xmlns='http://www.w3.org/2000/svg'
 					viewBox='0 0 24 24'
@@ -36,10 +42,10 @@ const Details = ({ summary, path, list }: Props) => {
 					<polyline points='9 18 15 12 9 6' />
 				</svg>
 			</summary>
-			<ul className='mt-1 space-y-0.5 pb-2'>
-				{list.map(({ name, badgeSrc, badgeAlt }) => {
-					const href = path + name;
-					const isActive = pathname === href || pathname === href + '/';
+			<ul className='mt-1 space-y-0.5 pb-1'>
+				{list.map(({ name, title }) => {
+					const href = path + name + '/';
+					const isActive = pathname === href || pathname === href.slice(0, -1);
 					return (
 						<li key={name}>
 							<Link
@@ -49,21 +55,20 @@ const Details = ({ summary, path, list }: Props) => {
 								className={
 									baseItemClassName +
 									(isActive
-										? ' border-l-2 border-purple-600 bg-violet-100 font-medium text-purple-900 dark:border-purple-400 dark:bg-purple-900/30 dark:text-purple-100'
-										: ' border-l-2 border-transparent text-slate-700 hover:text-slate-950 dark:text-zinc-300 dark:hover:text-white') +
-									(isSectionActive && !isActive ? '' : '')
+										? ' bg-violet-50 font-medium text-purple-900 dark:bg-purple-950/40 dark:text-purple-100'
+										: ' text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white')
 								}
 							>
-								{badgeSrc ? (
-									<img
-										src={badgeSrc}
-										alt={badgeAlt || name}
-										loading='lazy'
-										className='inline-block h-[1.6em] max-w-full align-middle'
-									/>
-								) : (
-									<span className='break-words'>{name}</span>
-								)}
+								<span
+									aria-hidden='true'
+									className={
+										'mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ' +
+										(isActive
+											? 'bg-purple-600 dark:bg-purple-400'
+											: 'bg-slate-300 group-hover:bg-slate-400 dark:bg-zinc-600 dark:group-hover:bg-zinc-500')
+									}
+								/>
+								<span className='min-w-0 break-words'>{title}</span>
 							</Link>
 						</li>
 					);

@@ -2,7 +2,7 @@ import { use } from 'react';
 import { Lang } from '@/lib/lang';
 import { htmlFromMd, ModifiedMetaDataOfType } from '@/lib/markdownProcessor';
 
-export type ProjectMetaData = { name: string; repo: string };
+export type ProjectMetaData = { name: string; title?: string; repo: string };
 
 export type UserscriptMetaData = ProjectMetaData & {
 	stack?: string;
@@ -75,6 +75,9 @@ const getPackage = (name: string, lang: Lang) =>
 
 const getHome = (lang: Lang) => htmlFromMd<ProjectType.SITE>([lang, 'index']);
 
+const getTools = (lang: Lang) =>
+	htmlFromMd<ProjectType.SITE>([lang, 'tools'], { techStyle: 'chip' });
+
 export const useSite = (name: string, lang: Lang) => use(getSite(name, lang));
 export const useUserscript = (name: string, lang: Lang) =>
 	use(getUserscript(name, lang));
@@ -82,3 +85,4 @@ export const useApp = (name: string, lang: Lang) => use(getApp(name, lang));
 export const usePackage = (name: string, lang: Lang) =>
 	use(getPackage(name, lang));
 export const useHome = (lang: Lang) => use(getHome(lang));
+export const useTools = (lang: Lang) => use(getTools(lang));

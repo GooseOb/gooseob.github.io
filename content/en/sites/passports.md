@@ -1,6 +1,6 @@
 #### Passport system visualization of the virtual states
 
-### Content
+## What it does
 
 We can flip the pages of the passport, rotate it. Input the passport id to the
 id field and get it. Color of background is changing if the state of current
@@ -12,7 +12,7 @@ pressing arrow buttons on keyboard.
 There is the qr-code, it's available to scan, or we can just click it to copy
 url.
 
-### History
+## How it started
 
 This project is my first one.
 

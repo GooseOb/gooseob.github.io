@@ -1,54 +1,89 @@
-import IconLink from './IconLink';
+import Image from 'next/image';
+import type { Lang } from '@/lib/lang';
+import dict from '@/content/dict.json';
 
-const storeIcons: [RegExp, string, string, string?][] = [
-	[/npmjs\.com$/, '/assets/npm.svg', 'go to npm'],
-	[
-		/crates\.io$/,
-		'/assets/rust.svg',
-		'go to crates.io',
-		'/assets/rust-white.svg'
-	],
-	[/greasyfork\.org$/, '/assets/greasyfork.png', 'go to greasyfork'],
-	[
-		/github\.com$/,
-		'/assets/github-mark.svg',
-		'go to github',
-		'/assets/github-mark-white.svg'
-	],
-	[/gooseob\.github\.io$/, '/icon.svg', 'go to the site']
+type StoreIcon = {
+	re: RegExp;
+	src: string;
+	darkSrc?: string;
+};
+
+const storeIcons: StoreIcon[] = [
+	{ re: /npmjs\.com$/, src: '/assets/npm.svg' },
+	{
+		re: /crates\.io$/,
+		src: '/assets/rust.svg',
+		darkSrc: '/assets/rust-white.svg'
+	},
+	{ re: /greasyfork\.org$/, src: '/assets/greasyfork.png' },
+	{
+		re: /github\.com$/,
+		src: '/assets/github-mark.svg',
+		darkSrc: '/assets/github-mark-white.svg'
+	},
+	{ re: /gooseob\.github\.io$/, src: '/icon.svg' }
 ];
 
-type Props = { urls: string[] };
+const labelFor = (href: string, lang: Lang) => {
+	const url = new URL(href);
+	const segments = url.pathname.split('/').filter(Boolean);
+	const last = segments[segments.length - 1];
 
-const StoreLinks = ({ urls }: Props) => (
-	<span className='inline-flex flex-wrap items-center gap-3'>
+	if (url.hostname.endsWith('npmjs.com')) {
+		return last ? `${last} ${dict[lang].onNpm}` : 'npm';
+	}
+	if (url.hostname.endsWith('crates.io')) {
+		return last ? `${last} ${dict[lang].onCrates}` : 'crates.io';
+	}
+	if (url.hostname.endsWith('github.com')) {
+		return url.pathname.includes('/releases') ? dict[lang].releases : 'GitHub';
+	}
+	if (url.hostname.endsWith('greasyfork.org')) {
+		return 'Greasy Fork';
+	}
+	if (url.hostname.endsWith('gooseob.github.io')) {
+		return dict[lang].liveSite;
+	}
+	return url.hostname.replace(/^www\./, '');
+};
+
+type Props = { urls: string[]; lang: Lang };
+
+const StoreLinks = ({ urls, lang }: Props) => (
+	<span className='contents'>
 		{urls.map((href) => {
-			const hit = storeIcons.find(([re]) => re.test(new URL(href).hostname));
-			if (!hit) {
-				return (
-					<a key={href} className='break-all text-sm' href={href}>
-						{href}
-					</a>
-				);
-			}
-			const [, src, alt, darkSrc] = hit;
-			return darkSrc ? (
-				<span className='contents' key={href}>
-					<IconLink
-						href={href}
-						src={darkSrc}
-						alt={alt}
-						className='hidden dark:inline-flex'
-					/>
-					<IconLink
-						href={href}
-						src={src}
-						alt={alt}
-						className='inline-flex dark:hidden'
-					/>
-				</span>
-			) : (
-				<IconLink key={href} href={href} src={src} alt={alt} />
+			const icon = storeIcons.find(({ re }) => re.test(new URL(href).hostname));
+			return (
+				<a key={href} href={href} className='btn btn-secondary'>
+					{icon &&
+						(icon.darkSrc ? (
+							<>
+								<Image
+									src={icon.darkSrc}
+									alt=''
+									width={16}
+									height={16}
+									className='hidden h-4 w-4 dark:block'
+								/>
+								<Image
+									src={icon.src}
+									alt=''
+									width={16}
+									height={16}
+									className='h-4 w-4 dark:hidden'
+								/>
+							</>
+						) : (
+							<Image
+								src={icon.src}
+								alt=''
+								width={16}
+								height={16}
+								className='h-4 w-4'
+							/>
+						))}
+					<span>{labelFor(href, lang)}</span>
+				</a>
 			);
 		})}
 	</span>

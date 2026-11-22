@@ -1,6 +1,6 @@
 #### Desktopowy klient Reverso Context na Linux
 
-### Content
+## Co to robi
 
 Tłumaczymy albo słowami-argumentami, albo pipe z zaznaczonym tekstem, na
 przykład `wl-paste -p | reverso-linux`. Otwiera się pływające okno GTK z
@@ -14,7 +14,7 @@ pokazuje top-tłumaczenia od razu.
 Podpiąłem go pod Win+R w Hyprland, więc każde zaznaczenie tłumaczy się jednym
 skrótem. W releaseach leży tarball z binarką i jest PKGBUILD do AUR.
 
-### History
+## Jak to się zaczęło
 
 Reverso jest dla mnie bardzo przydatne do szybkiego tłumaczenia z innymi
 przykładami użycia w kontekście. Ale przeniosłem się z Windowsa na Linux, a ono

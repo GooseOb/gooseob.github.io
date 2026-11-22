@@ -1,6 +1,6 @@
 #### Desktopowy odtwarzacz muzyki ze streamingiem z YouTube, SoundCloud i Bandcamp
 
-### Content
+## Co to robi
 
 \Jest wyszukiwarka z dostawcami: YouTube, SoundCloud, Bandcamp, Last.fm i
 MusicBrainz. Możemy wchodzić w artystów, albumy i playlisty, startować radio
@@ -20,7 +20,7 @@ i macOS, a aplikacja mówi w 13 językach.
 Do instalacji na Linux albo macOS odpalamy skrypt instalacyjny, na Windows
 pobieramy archiwum z releaseów. Da się też zainstalować przez cargo.
 
-### History
+## Jak to się zaczęło
 
 Zacząłem pod koniec lipca 2026 roku od prototypu na Slint: dekompozycja backendu
 i UI, drag and drop, cacheowanie, miniaturki i kolejka. Ale na początku sierpnia

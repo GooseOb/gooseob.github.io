@@ -1,19 +1,19 @@
 import React from 'react';
 import { replaceStackKeywordsByBadges } from '@/lib/replaceKeywordsByBadges';
 
-type Props = { children: string };
+type Props = { children: string; label: string };
 
-const ProjectStack = ({ children }: Props) => {
+const ProjectStack = ({ children, label }: Props) => {
 	return (
 		<section
-			aria-label='Technology stack'
-			className='relative mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+			aria-label={label}
+			className='mt-10 border-t border-slate-200 pt-5 dark:border-zinc-800'
 		>
-			<div className='absolute top-3 right-4 text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-zinc-500'>
-				Stack
-			</div>
+			<h2 className='text-sm font-semibold text-slate-900 dark:text-zinc-100'>
+				{label}
+			</h2>
 			<div
-				className='project-stack'
+				className='project-stack mt-3'
 				dangerouslySetInnerHTML={{
 					__html: replaceStackKeywordsByBadges(children)
 				}}

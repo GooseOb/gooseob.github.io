@@ -1,6 +1,6 @@
 #### My homework for the Programmer's Working Environment classes
 
-### Content
+## What it does
 
 There are multiple pages. Unfortunately, you can't see this on your own because
 it has backend and I can't deploy this with github pages.

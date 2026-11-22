@@ -44,6 +44,20 @@
 	}
 }
 
+@layer components {
+	.btn {
+		@apply inline-flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium no-underline transition-colors;
+	}
+
+	.btn-primary {
+		@apply border-purple-700 bg-purple-700 text-white hover:border-purple-800 hover:bg-purple-800 hover:text-white dark:border-purple-500 dark:bg-purple-500 dark:text-purple-950 dark:hover:border-purple-400 dark:hover:bg-purple-400 dark:hover:text-purple-950;
+	}
+
+	.btn-secondary {
+		@apply border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-white;
+	}
+}
+
 ::-webkit-scrollbar {
 	@apply w-[10px] h-[10px];
 }
@@ -73,6 +87,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 	*,
 	*::before,
 	*::after {
@@ -92,28 +109,29 @@
 
 .content-from-markdown {
 	p {
-		@apply my-4 text-base leading-7 text-slate-700 md:text-lg md:leading-8 dark:text-zinc-300;
+		@apply my-4 max-w-[68ch] font-serif text-base leading-7 text-slate-700 md:text-lg md:leading-8 dark:text-zinc-300;
 	}
+	h1,
 	h2,
 	h3,
 	h4 {
-		@apply text-left font-bold tracking-tight text-slate-900 dark:text-white;
+		@apply text-left font-sans font-semibold tracking-tight text-slate-900 dark:text-white;
 	}
 	h2 {
-		@apply mb-3 mt-8 text-2xl md:text-3xl;
+		@apply mb-3 mt-10 max-w-[68ch] text-2xl md:text-3xl;
 	}
 	h3 {
-		@apply mb-2 mt-6 text-xl md:text-2xl;
+		@apply mb-2 mt-8 max-w-[68ch] text-xl md:text-2xl;
 	}
 	h4 {
-		@apply mb-2 mt-5 text-lg md:text-xl;
+		@apply mb-2 mt-6 max-w-[68ch] text-lg md:text-xl;
 	}
 	ul,
 	ol {
-		@apply my-4 space-y-2;
+		@apply my-4 max-w-[68ch] space-y-2;
 	}
 	li {
-		@apply ml-5 list-disc text-base leading-7 text-slate-700 md:text-lg dark:text-zinc-300;
+		@apply ml-5 max-w-[68ch] list-disc font-serif text-base leading-7 text-slate-700 md:text-lg dark:text-zinc-300;
 	}
 	ol > li {
 		@apply list-decimal;
@@ -121,20 +139,23 @@
 	li::marker {
 		@apply text-purple-600 dark:text-purple-400;
 	}
+	.project-lead {
+		@apply my-4 max-w-[62ch] font-serif text-lg leading-relaxed text-slate-600 md:text-xl dark:text-zinc-400;
+	}
 	img {
-		@apply mx-auto my-6 w-full max-w-4xl rounded-2xl border border-slate-200 object-cover shadow-sm dark:border-zinc-800;
+		@apply mx-auto my-8 w-full max-w-none cursor-zoom-in rounded-xl border border-slate-200 object-cover shadow-sm dark:border-zinc-800;
 	}
 	a:has(> img) {
-		@apply mx-auto my-6 block w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-200 no-underline shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-zinc-800;
+		@apply mx-auto my-8 block w-full max-w-none overflow-hidden rounded-xl border border-slate-200 no-underline shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-zinc-800;
 		img {
-			@apply m-0 max-w-none rounded-none border-0 shadow-none;
+			@apply m-0 max-w-none cursor-pointer rounded-none border-0 shadow-none;
 		}
 	}
 	.tech-label {
-		@apply m-0 inline min-h-[1.1em] w-auto rounded-none border-0 align-middle shadow-none;
+		@apply m-0 inline min-h-[1.1em] w-auto cursor-default rounded-none border-0 align-middle shadow-none;
 	}
 	pre {
-		@apply my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-4 font-mono text-sm leading-6 text-slate-800 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200;
+		@apply my-6 max-w-none overflow-x-auto rounded-xl border border-slate-200 bg-white p-4 font-mono text-sm leading-6 text-slate-800 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200;
 	}
 	:not(pre) > code {
 		@apply rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[0.9em] text-slate-800 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200;
@@ -144,21 +165,32 @@
 	}
 }
 
-.content-from-markdown-home {
-	.tech-label {
-		@apply min-h-[1.5em];
+.home-intro {
+	h1 {
+		@apply max-w-[20ch] text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl dark:text-white;
 	}
+	p {
+		@apply mt-4 max-w-[60ch] text-lg leading-8 text-slate-600 md:text-xl dark:text-zinc-300;
+	}
+}
+
+.home-tools {
+	h3,
+	h4 {
+		@apply mb-2 mt-6 max-w-none text-base font-semibold text-slate-900 dark:text-zinc-100;
+	}
+	p {
+		@apply my-2 max-w-none font-sans text-base leading-8 text-slate-700 dark:text-zinc-300;
+	}
+}
+
+.tech-chip {
+	@apply inline-flex items-center rounded-md border border-slate-200 bg-white px-2 py-0.5 font-sans text-[0.85em] font-medium text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300;
 }
 
 .project-stack {
-	& > div {
-		@apply flex flex-col gap-3;
-	}
+	@apply flex flex-wrap items-center gap-2;
 	img {
-		@apply inline min-h-[1.5em] w-auto align-middle;
+		@apply inline h-6 w-auto align-middle;
 	}
-}
-
-.links-color-dark a {
-	@apply text-white decoration-white/40 hover:text-purple-200 hover:decoration-purple-200 dark:text-white dark:decoration-white/40 dark:hover:text-purple-200;
 }

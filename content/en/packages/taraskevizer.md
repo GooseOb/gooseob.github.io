@@ -1,6 +1,6 @@
 #### NPM package for Belarusian orthography conversion. The engine behind the taraskevizatar web app
 
-### Content
+## What it does
 
 The package converts the academic orthography to the classical one. The main
 function is `tarask`, there are also `alphabetic` and experimental `phonetic`
@@ -21,7 +21,7 @@ tarask < ./cyr-text.txt > ./lat-text.txt
 
 ![npm page](@/npm.jpg)
 
-### History
+## How it started
 
 After a while, someone asked me in issues on GitHub to move logic of conversion
 to an npm-package. And I moved this with json-generation to another repository.
