@@ -17,6 +17,7 @@ const stackPreview = (stack: string) =>
 
 const FeaturedProjects = ({ lang }: Props) => {
 	const projects = getFeaturedProjects(lang);
+	const { selectedWork, allProjects, viewProject } = dict[lang];
 
 	return (
 		<section aria-labelledby='selected-work' className='mt-16'>
@@ -25,10 +26,10 @@ const FeaturedProjects = ({ lang }: Props) => {
 					id='selected-work'
 					className='text-2xl font-semibold tracking-tight text-slate-900 dark:text-white'
 				>
-					{dict[lang].selectedWork}
+					{selectedWork}
 				</h2>
 				<Link href={`/${lang}/projects/`} className='text-sm font-medium'>
-					{dict[lang].allProjects}
+					{allProjects}
 				</Link>
 			</div>
 
@@ -79,7 +80,7 @@ const FeaturedProjects = ({ lang }: Props) => {
 								href={project.href}
 								className='mt-3 inline-block text-sm font-medium'
 							>
-								{dict[lang].viewProject}
+								{viewProject}
 							</Link>
 						</div>
 					</li>

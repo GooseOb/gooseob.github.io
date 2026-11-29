@@ -3,12 +3,17 @@ import projectIndex from '@/content/index.json';
 import type { Lang } from '@/lib/lang';
 import { getTypeLabel } from '@/lib/projectTypes';
 import { fixApostrophes } from '@/lib/fixApostrophes';
+import { ProjectType } from './projects';
 
 const featured = [
-	{ type: 'apps', name: 'music_plr' },
-	{ type: 'sites', name: 'passports' },
-	{ type: 'sites', name: 'seminar-app' }
-] as const;
+	{ type: ProjectType.SITE, name: 'taraskevizatar' },
+	{ type: ProjectType.APP, name: 'music_plr' },
+	{ type: ProjectType.SITE, name: 'passports' },
+	{ type: ProjectType.SITE, name: 'seminar-app' }
+] satisfies {
+	type: ProjectType;
+	name: string;
+}[];
 
 export type FeaturedProject = {
 	name: string;
